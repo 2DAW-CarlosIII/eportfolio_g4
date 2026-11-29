@@ -29,6 +29,7 @@ class EvidenciaRequest extends FormRequest
             'estudiante_id.required' => 'El campo Estudiante es obligatorio',
             'tarea_id.required' => 'El campo Tarea es obligatorio',
             'url.required' => 'La dirección de la evidencia no es una URL válida.',
+            'url.url' => 'La dirección de la evidencia no es una URL válida.',
             'descripcion.required' => 'El campo Descripcion es obligatorio',
             'estado_validacion.required' => 'Selecciona un estado de validacion'
         ];

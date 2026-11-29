@@ -35,6 +35,7 @@ class CicloFormativoController extends Controller
         return view('ciclos-formativos.edit', [
             'cicloFormativo' => $this->ciclosFormativos[$id],
             'id' => $id,
+            'titulo' => 'Modificar ciclo formativo '. $id
         ]);
     }
     public function store(CicloFormativoRequest $request)
