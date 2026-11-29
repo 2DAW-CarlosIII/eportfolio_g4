@@ -1,6 +1,6 @@
-@props(['titulo' => 'Editar ciclo formativo', 'id', 'cicloFormativo'])
+@props(['titulo' => $titulo, 'id', 'cicloFormativo'])
 
-<x-layout :titulo="$titulo">
+<x-layout>
     <h2 class="text-4xl font-bold text-center">
         {{ $titulo }}
     </h2>

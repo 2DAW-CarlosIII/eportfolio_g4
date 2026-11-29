@@ -814,6 +814,7 @@ class ModuloFormativoController extends Controller
     return view('modulos-formativos.edit', [
         'id' => $id,
         'modulo' => $this->modulosFormativos[$id],
+        'titulo' => 'Modificar módulo formativo ' .$id
     ]);
     }
 

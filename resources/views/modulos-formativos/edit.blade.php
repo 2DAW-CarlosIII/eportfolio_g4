@@ -1,5 +1,7 @@
-<x-layout :titulo="'Modificar módulo formativo ' . $id">
-    <h2 class="text-4xl font-bold text-center">Modificar módulo formativo {{ $id }}</h2>
+@props(['titulo' => 'null', 'id' => $id, 'modulo' => $modulo])
+
+<x-layout>
+    <h2 class="text-4xl font-bold text-center">{{$titulo}}</h2>
 
     <div class="px-4 py-8">
         <x-formulario-modulo-formativo
