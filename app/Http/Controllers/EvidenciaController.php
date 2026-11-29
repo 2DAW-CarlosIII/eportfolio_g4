@@ -23,17 +23,18 @@ class EvidenciaController extends Controller
 
     public function edit($id) {
         abort_unless(isset($this->evidencias[$id]), 404);
-        return view('evidencias.edit', ['titulo' => 'Modificar evidencia '.$id, 'id' => $id, 'evidencias' => $this->evidencias]);
+        return view('evidencias.edit', ['titulo' => 'Modificar evidencia '.$id, 'id' => $id, 'evidencias' => $this->evidencias[$id]]);
     }
 
     public function store(EvidenciaRequest $request){
         $datos = $request->validated();
-        return redirect()->route('evidencias.index')->with('mensaje', 'Evidencia '. $datos['descripcion'] .' creada.');
+        return redirect()->route('evidencias.index')->with('mensaje', 'Evidencia «'. $datos['descripcion'] .'» creada.');
     }
 
     public function update(EvidenciaRequest $request, $id){
+        abort_unless(isset($this->evidencias[$id]), 404);
         $datos = $request->validated();
-        return redirect()->route('evidencias.show', ['id' => $id])->with('mensaje', 'Evidencia '. $id .' actualizada');
+        return redirect()->route('evidencias.show', ['id' => $id])->with('mensaje', 'Evidencia «'. $datos['descripcion'] .'» actualizada.');
     }
 
     private array $evidencias = [

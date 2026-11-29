@@ -8,25 +8,39 @@
     <div class="flex flex-col">
         <label for="estudiante_id" class="font-semibold">Estudiante</label>
         <input type="number" name="estudiante_id" id="estudiante_id"
-               value="{{ old('estudiante_id') }}" class="mt-1 w-full rounded border p-2" placeholder="{{ $evidencias[$id]['estudiante_id'] }}">
+               value="{{ old('estudiante_id') }}" class="mt-1 w-full rounded border p-2" @class(['mt-1 w-full rounded border p-2', 'border-red-500' => $errors->has('nombre')])>
+        @error('estudiante_id')
+            <p class="mt-1 text-sm text-red-700">{{ $message }}</p>
+        @enderror
     </div>
 
     <div class="flex flex-col">
         <label for="tarea_id" class="font-semibold">Tarea</label>
         <input type="number" name="tarea_id" id="tarea_id"
-               value="{{ old('tarea_id') }}" class="mt-1 w-full rounded border p-2" placeholder="{{ $evidencias[$id]['tarea_id'] }}">
+               value="{{ old('tarea_id') }}" class="mt-1 w-full rounded border p-2"
+        @class(['mt-1 w-full rounded border p-2', 'border-red-500' => $errors->has('nombre')])>
+        @error('nombre')
+            <p class="mt-1 text-sm text-red-700">{{ $message }}</p>
+        @enderror
     </div>
 
     <div class="col-span-2 flex flex-col">
         <label for="url" class="font-semibold">URL</label>
         <input type="text" name="url" id="url"
-               value="{{ old('url') }}" class="mt-1 w-full rounded border p-2" placeholder="{{ $evidencias[$id]['url'] }}">
+               value="{{ old('url') }}" class="mt-1 w-full rounded border p-2"
+        @class(['mt-1 w-full rounded border p-2', 'border-red-500' => $errors->has('nombre')])>
+        @error('url')
+            <p class="mt-1 text-sm text-red-700">{{ $message }}</p>
+        @enderror
     </div>
 
     <div class="col-span-2 flex flex-col">
         <label for="descripcion" class="font-semibold">Descripción</label>
         <textarea name="descripcion" id="descripcion" rows="4"
-                  class="mt-1 w-full rounded border p-2">{{ old('descripcion') }} {{ $evidencias[$id]['descripcion'] }}</textarea>
+                  class="mt-1 w-full rounded border p-2" @class(['mt-1 w-full rounded border p-2', 'border-red-500' => $errors->has('nombre')])>{{ old('descripcion') }}</textarea>
+        @error('descripcion')
+            <p class="mt-1 text-sm text-red-700">{{ $message }}</p>
+        @enderror
     </div>
 
     <div class="col-span-2 flex flex-col">
@@ -34,7 +48,10 @@
         <select name="estado_validacion" id="estado_validacion"
                 class="mt-1 w-full rounded border p-2">
             @foreach (['pendiente', 'validada', 'rechazada', 'asignada'] as $estado)
-                <option value="{{ $estado }}" @selected(old('estado_validacion') === $estado)>{{ $evidencias[$id]['estado_validacion'] }}</option>
+                <option value="{{ $estado }}" @selected(old('estado_validacion') === $estado) @class(['mt-1 w-full rounded border p-2', 'border-red-500' => $errors->has('nombre')])>{{$estado}}</option>
+                @error('estado_validacion')
+                    <p class="mt-1 text-sm text-red-700">{{ $message }}</p>
+                @enderror
             @endforeach
         </select>
     </div>

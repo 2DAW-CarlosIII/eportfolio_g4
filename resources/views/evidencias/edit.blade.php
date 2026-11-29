@@ -5,6 +5,6 @@
         {{ $titulo }}
     </h2>
     <div class="flex justify-center">
-        <x-formulario-evidencias :action='"edit"' :id="$id" :evidencias="$evidencias"/>
+        <x-formulario-evidencias-edit :action='"edit"' :id="$id" :evidencias="$evidencias"/>
     </div>
 </x-layout>
