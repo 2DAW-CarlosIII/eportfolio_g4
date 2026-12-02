@@ -20,5 +20,20 @@
         <li>
             <a href="{{ route('acerca')}}" class="hover:text-orange-500">Acerca</a>
         </li>
+        @guest
+            <li>
+                <x-bookme.boton :href="route('login')">Entrar</x-bookme.boton>
+            </li> 
+            <li>
+                <x-bookme.boton :href="route('register')">Registrarme</x-bookme.boton>
+            </li>           
+        @endguest
+        @auth
+            <span class="text-gray-600">{{ auth()->user()->name }}</span>
+            <form method="POST" action="{{ route('logout') }}">
+                @csrf
+                <button type="submit" class="text-gray-600 hover:text-gray-900">Salir</button>
+            </form>
+        @endauth
     </ul>
 </nav>
