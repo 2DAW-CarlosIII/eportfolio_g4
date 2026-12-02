@@ -9,6 +9,9 @@
             <x-slot:saberMas>
                 <x-bookme.boton naranja :href="$evidencias[$id]['url']">Evidencia de la tarea {{$evidencias[$id]['tarea_id']}}</x-bookme.boton>
             </x-slot:saberMas>
+            @auth
+                <x-bookme.boton :href="route('evidencias.edit')">Editar</x-bookme.boton>
+            @endauth
         </x-bookme.member>
     </div>
 </x-layout>
