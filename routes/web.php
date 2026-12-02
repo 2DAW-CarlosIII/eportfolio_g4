@@ -1,11 +1,12 @@
 <?php
-
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\PerfilController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::get('/', HomeController::class)->name('home');
+Route::get('/perfil/{id?}', PerfilController::class)->whereNumber('id')->name('perfil');
+
 
 Route::get('/dashboard', function () {
     return view('dashboard');
@@ -17,4 +18,15 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
+Route::get('/acerca', function () {
+    return [
+        'aplicacion' => config('app.name'),
+        'centro'     => config('eportfolio.centro'),
+    ];
+})->name('acerca');
+
+require __DIR__ . '/evidencias.php';
+require __DIR__.'/modulos-formativos.php';
+require __DIR__ .'/familias-profesionales.php';
+require __DIR__ .'/ciclos-formativos.php';
 require __DIR__.'/auth.php';
