@@ -16,7 +16,7 @@
     @endforeach
     @auth
         <div class="flex justify-center">
-            <x-bookme.boton :href="route('evidencias.create')">Crear Evidencia</x-bookme.boton>
+            <x-bookme.boton :href="route('evidencias.create')">Nueva Evidencia</x-bookme.boton>
         </div>
     @endauth
 </x-layout>

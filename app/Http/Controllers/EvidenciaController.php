@@ -9,7 +9,6 @@ class EvidenciaController extends Controller
 {
     public function show($id) {
         abort_unless(isset($this->evidencias[$id]), 404);
-
         return view('evidencias.show', ['titulo' => 'Evidencia ' .$id, 'evidencias' => $this->evidencias, 'id' => $id]);
     }
 
