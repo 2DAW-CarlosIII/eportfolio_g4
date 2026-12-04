@@ -17,7 +17,9 @@
         </ul>
 
         <div class="mt-6 flex justify-center gap-4">
-            <x-bookme.boton naranja :href="route('modulos-formativos.edit', $id)">Editar</x-bookme.boton>
+            @auth
+                <x-bookme.boton naranja :href="route('modulos-formativos.edit', $id)">Editar</x-bookme.boton>
+            @endauth
             <a href="{{ route('modulos-formativos.index') }}" class="self-center font-bold text-orange-500 underline">Volver al listado</a>
         </div>
     </div>

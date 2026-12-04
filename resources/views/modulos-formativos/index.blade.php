@@ -5,10 +5,12 @@
         @if (session('mensaje'))
             <p class="mb-4 text-center text-green-700">{{ session('mensaje') }}</p>
         @endif
-
-        <div class="mb-6 flex justify-center">
-            <x-bookme.boton naranja :href="route('modulos-formativos.create')">Añadir módulo formativo</x-bookme.boton>
-        </div>
+        @auth
+            <div class="mb-6 flex justify-center">
+                <x-bookme.boton naranja :href="route('modulos-formativos.create')">Añadir módulo formativo</x-bookme.boton>
+            </div>
+        @endauth
+        
 
         <ul class="flex flex-col gap-3">
             @foreach ($modulos as $id => $modulo)

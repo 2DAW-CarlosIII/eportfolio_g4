@@ -15,12 +15,14 @@
 
 
             <div class="flex gap-3 pt-2">
-
+                @auth
+                    
                 <x-bookme.boton :href="route('familias-profesionales.edit', $id)">
 
                     Modificar
 
                 </x-bookme.boton>
+                @endauth
 
                 <x-bookme.boton :href="route('familias-profesionales.index')" alt>
 
