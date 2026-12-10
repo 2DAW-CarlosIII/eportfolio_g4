@@ -19,6 +19,8 @@ return new class extends Migration
             $table->text('descripcion');
             $table->enum('estado_validacion', ['pendiente', 'validada', 'rechazada', 'asignada']);
             $table->timestamps();
+
+            $table->unique(['estudiante_id', 'tarea_id']);
         });
     }
 
