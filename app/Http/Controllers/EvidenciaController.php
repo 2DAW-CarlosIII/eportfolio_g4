@@ -15,10 +15,12 @@ class EvidenciaController extends Controller
     public function index(Request $request) {
         $evidencias = Evidencia::all();
         $estado = $request->input('estado');
+        $numEvidencias = Evidencia::count();
         if (isset($estado)) {
             $evidencias = Evidencia::all()->where('estado_validacion', $estado);
+            $numEvidencias = Evidencia::all()->where('estado_validacion', $estado)->count();
         }
-        return view('evidencias.index', ['titulo' => 'Listado de evidencias', 'evidencias' => $evidencias]);
+        return view('evidencias.index', ['titulo' => 'Listado de evidencias', 'evidencias' => $evidencias, 'numEvidencias' => $numEvidencias]);
     }
 
     public function create() {
