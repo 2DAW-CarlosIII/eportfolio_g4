@@ -29,4 +29,8 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    public function modulosMatriculados(): BelongsToMany{
+        return $this->belongsToMany(ModuloFormativo::class)->withTimestamps();
+    }
 }
