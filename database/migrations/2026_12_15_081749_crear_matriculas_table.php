@@ -6,15 +6,13 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
         Schema::create('matriculas_table', function(Blueprint $table){
             $table->id();
             $table->foreignId('estudiante_id')->unique()->constrained('users')->cascadeOnDelete();
             $table->foreignId('modulo_formativo_id')->unique()->constrained('modulos_formativos')->cascadeOnDelete();
+            $table->unique(['estudiante_id', 'modulo_formativo_id']);
             $table->timestamps();
         });
     }

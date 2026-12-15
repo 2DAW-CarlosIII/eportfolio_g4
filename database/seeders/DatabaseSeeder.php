@@ -20,7 +20,6 @@ class DatabaseSeeder extends Seeder
             FamiliaProfesionalSeeder::class,
             CicloFormativoSeeder::class,
             ModuloFormativoSeeder::class,
-            MatriculaSeeder::class,
         ]);
     }
 }
