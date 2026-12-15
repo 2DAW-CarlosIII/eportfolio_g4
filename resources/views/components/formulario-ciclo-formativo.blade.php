@@ -1,5 +1,4 @@
-
-@props(['action' => null, 'id' => null, 'cicloFormativo' => []])
+@props(['action' => null, 'id' => null, 'cicloFormativo' => [], 'codigoFamilia' => null])
 
 <form
     action="{{ route('ciclos-formativos.'.$action, $id) }}"
@@ -32,7 +31,7 @@
                 name="codigo_familia"
                 id="codigo_familia"
                 placeholder="Ej. ADG"
-                value="{{ old('codigo_familia', $cicloFormativo['codigo_familia'] ?? '') }}"
+                value="{{ old('codigo_familia', $codigoFamilia ?? ($cicloFormativo['codigo_familia'] ?? '')) }}"
                 class="rounded-lg border border-orange-200 bg-orange-50 px-4 py-3 outline-none transition focus:border-orange-500 focus:ring-2 focus:ring-orange-200"
             >
             @error('codigo_familia')

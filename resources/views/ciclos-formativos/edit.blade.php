@@ -1,4 +1,3 @@
-@props(['titulo' => $titulo, 'id', 'cicloFormativo'])
 
 <x-layout>
     <h2 class="text-4xl font-bold text-center">
@@ -10,6 +9,7 @@
             action="update"
             :id="$id"
             :ciclo-formativo="$cicloFormativo"
+            :codigo-familia="$codigoFamilia"
         />
     </div>
 </x-layout>
