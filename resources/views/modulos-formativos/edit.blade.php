@@ -8,6 +8,7 @@
             :action="route('modulos-formativos.update', $id)"
             metodo="PUT"
             :modulo="$modulo"
+            :ciclo="$ciclo"
             boton="Modificar módulo formativo" />
     </div>
 </x-layout>

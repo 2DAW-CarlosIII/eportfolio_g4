@@ -10,11 +10,19 @@
                 <x-bookme.boton naranja :href="route('modulos-formativos.create')">Añadir módulo formativo</x-bookme.boton>
             </div>
         @endauth
-        
+
+        <div class="mb-6 text-center">
+            <p class="text-lg font-semibold">
+                Número de módulos: {{ $totalModulos }}
+            </p>
+            <p class="text-lg font-semibold">
+                Horas totales: {{ $totalHoras }}
+            </p>
+        </div>
 
         <ul class="flex flex-col gap-3">
-            @foreach ($modulos as $id => $modulo)
-                <x-modulo-formativo :id="$id" :modulo="$modulo" />
+            @foreach ($modulos as $modulo)
+                <x-modulo-formativo :id="$modulo->id" :modulo="$modulo" />
             @endforeach
         </ul>
     </div>
