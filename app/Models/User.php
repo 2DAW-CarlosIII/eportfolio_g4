@@ -30,7 +30,7 @@ class User extends Authenticatable
         ];
     }
 
-    public function modulosMatriculados(): BelongsToMany{
-        return $this->belongsToMany(ModuloFormativo::class)->withTimestamps();
+    public function modulosMatriculados(){
+        return $this->belongsToMany(ModuloFormativo::class, 'matriculas', 'estudiante_id', 'modulo_formativo_id')->withTimestamps();
     }
 }

@@ -2,17 +2,23 @@
 
 namespace Database\Seeders;
 use App\Models\ModuloFormativo;
+use App\Models\CicloFormativo;
+use App\Models\User;
+use App\Models\Matricula;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
-Use App\Models\User;
 class MatriculaSeeder extends Seeder
 {
-    $ciclos2DAW = ModuloFormativo::all()->
     public function run(): void
     {
-        User::factory()->create([
-            'estudiante_id'=>1,
-
-        ]);
+        $codCiclo = CicloFormativo::where('codigo', 'DAPW3')->pluck('id');
+        $modulosCicloSegundo = ModuloFormativo::where('ciclo_formativo_id', $codCiclo)->where('curso_escolar', 'SEGUNDO')->pluck('id');
+        $modulosCicloPrimero = ModuloFormativo::where('ciclo_formativo_id', $codCiclo)->where('curso_escolar', 'PRIMERO')->pluck('id');
+        $primerEstudiante = User::first()->value('id');
+        $restoEstudiantes = User::where('id', '>', '1')->pluck('id');
+        User::find(1)->modulosMatriculados()->attach($modulosCicloSegundo);
+        User::where('id', '>', 1)->get()->each(function ($user) use ($modulosCicloPrimero) {
+            $user->modulosMatriculados()->attach($modulosCicloPrimero);
+        });
     }
 }
